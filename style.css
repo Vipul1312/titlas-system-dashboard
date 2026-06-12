@@ -1,0 +1,170 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+body{
+    background: #fdfdfd;
+    color: #1c1c1c;
+    padding: 30px 40px 60px;
+}
+
+.intro{
+    text-align: center;
+    margin: 0 auto 40px;
+    max-width: 760px;
+}
+
+.intro h2{
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.intro p{
+    font-size: 15px;
+    line-height: 1.2;
+    color: #555;
+}
+
+.grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.card {
+    position: relative;
+    background: #f3f4f6;
+    border-radius: 10px;
+    padding: 24px 28px 70px;
+    min-height: 150px;
+    trasition: box-shadow 0.3s ease;
+}
+
+.card:hover{
+    box-shadow: 0 7px 24px rgba(0, 0, 0, 0.15);
+}
+
+.card .logo{
+    width: 80px;
+    height: 80px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    margin-top: 5px;
+    justify-content: center;
+}
+
+.card .logo3{
+    width: 150px;
+    height: 150px;
+    color: #fff;
+    display: flex;
+    align-items: end;
+    margin-left: 750px;
+    margin-top: 5px;
+    justify-content: center;
+}
+
+.card .logo5{
+    width: 80px;
+    height: 80px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    margin-top: 35px;
+    margin-bottom: 30px;
+    justify-content: center;
+}
+
+.tag{
+    font-size: 12px;
+    letter-spacing: 1.6px;
+    color: #888;
+    font-weight: 600;
+    font-family: 'Arial', sans-serif;
+}
+
+.card h3{
+    font-size: 18px;
+    margin-top: 12px;
+    line-height: 1.2;
+    max-width: 80%;
+}
+
+.wide-card{
+    grid-column: 1/-1 !important;
+    background: lightblue;
+}
+
+.reveal-text{
+    font-size: 14px;
+    color: #444;
+    line-height: 1.4;
+    max-width: 90%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, opacity 0.3s ease,margin-top 0.3s ease;
+    opacity: 0;
+    margin-top: 0;
+}
+
+.card.open .reveal-text{
+    max-height: 200px;
+    opacity: 1;
+    margin-top: 12px;
+}
+
+.toggle-btn{
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: #1c1c1c;
+    color: #fff;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.toggle-btn:hover{
+    transform: scale(1.1);
+}
+
+.toggle-btn .icon-cross{
+    display: none;
+}
+
+.card.open .toggle-btn .icon-plus{
+    display: none;
+}
+
+.card.open .toggle-btn .icon-cross{
+    display: block;
+}
+
+.card.open .toggle-btn{
+    background: #1c1c1c;
+}
+
+@media (max-width: 720px){
+    body{
+        padding: 20px;
+    }
+    .grid{
+        grid-template-columns: 1fr;
+    }
+    .card h3{
+        max-width: 100%;
+    }
+}
